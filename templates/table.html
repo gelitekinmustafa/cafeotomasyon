@@ -1,0 +1,89 @@
+{% extends 'layout.html' %}
+
+{% block title %}{{ table.name }} - Cafe Otomasyon{% endblock %}
+
+{% block content %}
+<div class="row mb-3">
+    <div class="col-md-12">
+        <h1>{{ table.name }}</h1>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Ürünler Sütunu -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5>Ürünler Ekle</h5>
+            </div>
+            <div class="card-body">
+                {% for category in categories %}
+                <div class="mb-4">
+                    <h6 class="text-muted">{{ category.name }}</h6>
+                    <div class="row">
+                        {% for product in products %}
+                            {% if product.category_id == category.id %}
+                            <div class="col-md-6 mb-2">
+                                <form method="post" class="d-flex gap-2">
+                                    <input type="hidden" name="product_id" value="{{ product.id }}">
+                                    <input type="number" name="qty" value="1" min="1" class="form-control" style="width: 60px;">
+                                    <input type="text" name="notes" placeholder="Not (opsiyonel)" class="form-control" style="flex-grow: 1;">
+                                    <button type="submit" class="btn btn-sm btn-success">
+                                        {{ product.name }} (₺{{ product.price }})
+                                    </button>
+                                </form>
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Hesap Sütunu -->
+    <div class="col-md-4">
+        <div class="card sticky-top">
+            <div class="card-header bg-success text-white">
+                <h5>Hesap</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group mb-3" style="max-height: 400px; overflow-y: auto;">
+                    {% if order.items %}
+                        {% for item in order.items %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ item.product.name }}</strong><br>
+                                <small class="text-muted">{{ item.qty }}x ₺{{ item.unit_price }}</small>
+                                {% if item.notes %}
+                                <br><small class="badge bg-warning">{{ item.notes }}</small>
+                                {% endif %}
+                            </div>
+                            <div class="text-end">
+                                <div>₺{{ "%.2f"|format(item.subtotal) }}</div>
+                                <form method="post" action="{{ url_for('delete_order_item', order_id=order.id, item_id=item.id) }}" style="display: inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                                </form>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                    <div class="text-muted text-center py-3">Henüz ürün eklenmedi</div>
+                    {% endif %}
+                </div>
+                
+                {% if order.items %}
+                <div class="alert alert-info mb-3">
+                    <strong>Toplam:</strong> ₺{{ "%.2f"|format(order.total) }}
+                </div>
+                
+                <a href="{{ url_for('checkout', order_id=order.id) }}" class="btn btn-success w-100 mb-2">💳 Ödeme Al</a>
+                {% endif %}
+                
+                <a href="{{ url_for('tables') }}" class="btn btn-secondary w-100">Geri Dön</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

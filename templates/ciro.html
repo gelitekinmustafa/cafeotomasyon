@@ -1,0 +1,112 @@
+{% extends 'layout.html' %}
+
+{% block title %}Ciro Raporları - Cafe Otomasyon{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1>Ciro Raporları</h1>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Günlük Ciro -->
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Günlük Ciro</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Tarih</th>
+                                <th>Adet</th>
+                                <th class="text-end">Tutar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in daily_stats %}
+                            <tr>
+                                <td>{{ row.date }}</td>
+                                <td>{{ row.count }}</td>
+                                <td class="text-end">{{ "%.2f"|format(row.total) }} ₺</td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="3" class="text-center text-muted">Veri yok</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aylık Ciro -->
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Aylık Ciro</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Ay</th>
+                                <th>Adet</th>
+                                <th class="text-end">Tutar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in monthly_stats %}
+                            <tr>
+                                <td>{{ row.month }}</td>
+                                <td>{{ row.count }}</td>
+                                <td class="text-end">{{ "%.2f"|format(row.total) }} ₺</td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="3" class="text-center text-muted">Veri yok</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Yıllık Ciro -->
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Yıllık Ciro</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Yıl</th>
+                                <th>Adet</th>
+                                <th class="text-end">Tutar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in yearly_stats %}
+                            <tr>
+                                <td>{{ row.year }}</td>
+                                <td>{{ row.count }}</td>
+                                <td class="text-end">{{ "%.2f"|format(row.total) }} ₺</td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="3" class="text-center text-muted">Veri yok</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

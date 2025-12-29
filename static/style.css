@@ -1,0 +1,30 @@
+:root{--bg:#faf6f2;--accent:#ff3b3b}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Arial;margin:0;background:var(--bg);color:#222}
+.container{max-width:980px;margin:28px auto;padding:18px}
+.topbar{background:#2b1a1a;color:#fff;padding:12px}
+.topbar .container{display:flex;justify-content:space-between;align-items:center}
+.brand{color:#fff;text-decoration:none;font-weight:700}
+.logout{color:#fff;text-decoration:none}
+.card{background:#fff;padding:18px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+.login input{display:block;width:100%;padding:8px;margin:8px 0;border-radius:6px;border:1px solid #ddd}
+.btn{display:inline-block;padding:10px 14px;background:var(--accent);color:#fff;border-radius:8px;text-decoration:none}
+.btn.small{padding:6px 10px;font-size:13px}
+.btn.primary{background:var(--accent)}
+.btn.danger{background:#cc2b2b}
+.actions{display:flex;gap:12px;margin-top:18px}
+.tables{display:flex;flex-wrap:wrap;gap:12px}
+.tablebtn{width:90px;height:90px;display:flex;align-items:center;justify-content:center;border-radius:8px}
+.tablebtn.free{background:#b8f0c3}
+.tablebtn.occupied{background:#f7b6b6}
+.tablebtn a{color:#000;text-decoration:none;font-weight:700}
+.columns{display:flex;gap:18px}
+.col{flex:1}
+.plist{display:flex;flex-wrap:wrap}
+.pbtn{background:#fff;border:1px solid #eee;padding:8px;border-radius:8px}
+.bill{background:#fff;padding:12px;border-radius:8px}
+.items{min-height:120px}
+.productRow{display:flex;justify-content:space-between;align-items:center;padding:8px;background:#fff;margin:8px 0;border-radius:6px}
+.flashlist .flash{padding:8px;border-radius:6px;margin-bottom:8px}
+.flash.danger{background:#ffd6d6}
+.flash.success{background:#d6ffd9}

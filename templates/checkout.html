@@ -1,0 +1,51 @@
+{% extends 'layout.html' %}
+
+{% block title %}Ödeme - Cafe Otomasyon{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4>Ödeme</h4>
+            </div>
+            <div class="card-body">
+                <h5>{{ order.table.name }}</h5>
+                
+                <div class="list-group mb-3" style="max-height: 300px; overflow-y: auto;">
+                    {% for item in order.items %}
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span>{{ item.product.name }} x{{ item.qty }}</span>
+                        <span>₺{{ "%.2f"|format(item.subtotal) }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="alert alert-warning">
+                    <h4 class="mb-0">Toplam: <strong>₺{{ "%.2f"|format(order.total) }}</strong></h4>
+                </div>
+                
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="payment_method" class="form-label">Ödeme Şekli</label>
+                        <select class="form-select" id="payment_method" name="payment_method" required>
+                            <option value="cash">Nakit</option>
+                            <option value="card">Kart</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="amount_paid" class="form-label">Ödenen Tutar (₺)</label>
+                        <input type="number" class="form-control" id="amount_paid" name="amount_paid" 
+                               value="{{ order.total }}" min="{{ order.total }}" step="0.01" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100">Ödemeyi Tamamla</button>
+                </form>
+                
+                <a href="{{ url_for('table_detail', table_id=order.table_id) }}" class="btn btn-secondary w-100 mt-2">İptal</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

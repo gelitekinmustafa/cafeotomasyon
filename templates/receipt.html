@@ -1,0 +1,91 @@
+{% extends 'layout.html' %}
+
+{% block title %}Fiş - Cafe Otomasyon{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4>Fiş / Fatura</h4>
+            </div>
+            <div class="card-body" style="font-family: 'Courier New', monospace;">
+                <div class="text-center mb-3">
+                    <h5>☕ CAFE YÖNETIM SİSTEMİ</h5>
+                    <hr>
+                </div>
+                
+                <div class="mb-2">
+                    <strong>Sipariş No:</strong> #{{ order.id }}<br>
+                    <strong>Masa:</strong> {{ order.table.name }}<br>
+                    <strong>Tarih:</strong> {{ order.closed_at.strftime('%d.%m.%Y %H:%M') if order.closed_at else 'N/A' }}<br>
+                    <strong>Garson:</strong> {{ order.waiter.username if order.waiter else '-' }}
+                </div>
+                
+                <hr>
+                
+                <div class="mb-2">
+                    <strong>Ürünler:</strong>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Ürün</th>
+                                <th class="text-end">Adet</th>
+                                <th class="text-end">Fiyat</th>
+                                <th class="text-end">Toplam</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in order.items %}
+                            <tr>
+                                <td>{{ item.product.name }}</td>
+                                <td class="text-end">{{ item.qty }}</td>
+                                <td class="text-end">₺{{ "%.2f"|format(item.unit_price) }}</td>
+                                <td class="text-end">₺{{ "%.2f"|format(item.subtotal) }}</td>
+                            </tr>
+                            {% if item.notes %}
+                            <tr>
+                                <td colspan="4" class="text-muted"><small>Not: {{ item.notes }}</small></td>
+                            </tr>
+                            {% endif %}
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <hr>
+                
+                <div class="mb-2 text-end">
+                    <h4>Toplam: ₺{{ "%.2f"|format(order.total) }}</h4>
+                </div>
+                
+                <div class="mb-2">
+                    <strong>Ödeme Şekli:</strong> 
+                    {% if order.payment_method == 'cash' %}
+                    Nakit
+                    {% elif order.payment_method == 'card' %}
+                    Kart
+                    {% else %}
+                    -
+                    {% endif %}
+                </div>
+                
+                {% if order.amount_paid %}
+                <div class="mb-2">
+                    <strong>Ödenen Tutar:</strong> ₺{{ "%.2f"|format(order.amount_paid) }}<br>
+                    <strong>Para Üstü:</strong> ₺{{ "%.2f"|format(order.amount_paid - order.total) }}
+                </div>
+                {% endif %}
+                
+                <hr>
+                
+                <div class="text-center mt-3">
+                    <p class="text-muted"><small>Teşekkür ederiz, yine bekleriz!</small></p>
+                    <button onclick="window.print()" class="btn btn-sm btn-primary">🖨️ Yazdır</button>
+                    <a href="{{ url_for('tables') }}" class="btn btn-sm btn-secondary">Kapat</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

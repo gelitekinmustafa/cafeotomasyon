@@ -1,0 +1,24 @@
+{% extends 'layout.html' %}
+
+{% block title %}Masalar - Cafe Otomasyon{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1>Masalar</h1>
+    </div>
+</div>
+
+<div class="row">
+    {% for t in tables %}
+    <div class="col-md-4 col-lg-3 mb-3">
+        <a href="{{ url_for('table_detail', table_id=t.id) }}" class="btn btn-lg w-100 {% if t.open_order %}btn-warning{% else %}btn-outline-secondary{% endif %}" style="height: 120px; display: flex; align-items: center; justify-content: center; font-size: 1.2em;">
+            {{ t.name }}
+            {% if t.open_order %}
+            <span class="badge bg-danger ms-2">Açık</span>
+            {% endif %}
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
